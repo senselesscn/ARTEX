@@ -71,11 +71,11 @@ type ProfileFormat = "anthropic" | "openai" | "openai-responses" | "ollama" | "b
 const OLLAMA_DEFAULT_BASE_URL = "http://127.0.0.1:11434/v1";
 const EFFORT_LEVELS: { value: string; label: string }[] = [
   { value: NONE, label: t("Not sent (default)") },
-  { value: "low", label: "low" },
-  { value: "medium", label: "medium" },
-  { value: "high", label: "high" },
-  { value: "xhigh", label: "xhigh" },
-  { value: "max", label: "max" },
+  { value: "low", label: t("low") },
+  { value: "medium", label: t("medium") },
+  { value: "high", label: t("high") },
+  { value: "xhigh", label: t("xhigh") },
+  { value: "max", label: t("max") },
 ];
 
 function cooldownText(secs: number) {
@@ -525,14 +525,14 @@ function ProfileSheet({
   }
 
   let keyPlaceholder = "sk-…";
-  let keyLabel = "API Key";
+  let keyLabel = t("API Key");
   let basePlaceholder = "https://api.openai.com/v1";
   if (format === "ollama") {
     keyPlaceholder = t("optional — a local Ollama server runs keyless");
     keyLabel = t("API Key (optional for Ollama)");
     basePlaceholder = OLLAMA_DEFAULT_BASE_URL;
   } else if (format === "bedrock-gateway") {
-    keyLabel = "Bearer token";
+    keyLabel = t("Bearer token");
     basePlaceholder = "https://gateway.example.com/bedrock";
     if (keyHint) keyPlaceholder = t("Set ({hint}); leave empty to keep it", { hint: keyHint });
   } else if (keyHint) {
@@ -580,10 +580,10 @@ function ProfileSheet({
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="anthropic">Anthropic</SelectItem>
-                  <SelectItem value="openai">OpenAI (Chat Completions)</SelectItem>
-                  <SelectItem value="openai-responses">OpenAI (Responses API)</SelectItem>
+                  <SelectItem value="openai">{t("OpenAI (Chat Completions)")}</SelectItem>
+                  <SelectItem value="openai-responses">{t("OpenAI (Responses API)")}</SelectItem>
                   <SelectItem value="ollama">{t("Ollama (local, no key needed)")}</SelectItem>
-                  <SelectItem value="bedrock-gateway">Bedrock gateway</SelectItem>
+                  <SelectItem value="bedrock-gateway">{t("Bedrock gateway")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -663,7 +663,7 @@ function ProfileSheet({
           </div>
 
           <div className="grid gap-2">
-            <Label htmlFor="p-base-url">{format === "bedrock-gateway" ? "Gateway base URL (required)" : t("Base URL (optional)")}</Label>
+            <Label htmlFor="p-base-url">{format === "bedrock-gateway" ? t("Gateway base URL (required)") : t("Base URL (optional)")}</Label>
             <Input
               id="p-base-url"
               className="font-mono"
@@ -675,10 +675,10 @@ function ProfileSheet({
 
           {format === "bedrock-gateway" && (
             <div className="grid gap-2">
-              <Label htmlFor="p-custom-headers">Custom gateway headers (optional)</Label>
+              <Label htmlFor="p-custom-headers">{t("Custom gateway headers (optional)")}</Label>
               <textarea id="p-custom-headers" className="min-h-20 w-full rounded-md border bg-background px-3 py-2 font-mono text-sm" placeholder="X-Example-Route: demo" value={customHeaders} onChange={(e) => { setCustomHeaders(e.target.value); setClearCustomHeaders(false); }} spellCheck={false} />
-              <p className="text-muted-foreground text-xs">One Name: Value per line. Values are encrypted and cannot be viewed after saving. Leave blank to keep saved headers.</p>
-              {profile?.custom_headers_set && <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={clearCustomHeaders} onChange={(e) => { setClearCustomHeaders(e.target.checked); if (e.target.checked) setCustomHeaders(""); }} />Clear saved custom headers</label>}
+              <p className="text-muted-foreground text-xs">{t("One Name: Value per line. Values are encrypted and cannot be viewed after saving. Leave blank to keep saved headers.")}</p>
+              {profile?.custom_headers_set && <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={clearCustomHeaders} onChange={(e) => { setClearCustomHeaders(e.target.checked); if (e.target.checked) setCustomHeaders(""); }} />{t("Clear saved custom headers")}</label>}
             </div>
           )}
 

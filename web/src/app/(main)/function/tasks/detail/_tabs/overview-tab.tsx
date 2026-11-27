@@ -857,8 +857,8 @@ export function OverviewTab({ taskId }: { taskId: string }) {
             >
               <NativeSelectOption value="root_domain">{t("Root domain")}</NativeSelectOption>
               <NativeSelectOption value="subdomain">{t("Subdomain")}</NativeSelectOption>
-              <NativeSelectOption value="ip">IP</NativeSelectOption>
-              <NativeSelectOption value="cidr">CIDR</NativeSelectOption>
+              <NativeSelectOption value="ip">{t("IP")}</NativeSelectOption>
+              <NativeSelectOption value="cidr">{t("CIDR")}</NativeSelectOption>
               <NativeSelectOption value="icp">ICP</NativeSelectOption>
               <NativeSelectOption value="keyword">{t("Keyword")}</NativeSelectOption>
               <NativeSelectOption value="company">{t("Company")}</NativeSelectOption>
@@ -1100,7 +1100,7 @@ const TASK_RULE_KIND_OPTIONS: { value: AssetInterceptKind; label: string; placeh
   { value: "fuzzy_domain", label: t("Domain (fuzzy)"), placeholder: ".gov.cn" },
   { value: "fuzzy_ip", label: t("IP (fuzzy)"), placeholder: "203.0.113." },
   { value: "fuzzy_url", label: t("URL (fuzzy)"), placeholder: "/admin" },
-  { value: "cidr", label: "CIDR", placeholder: "192.168.0.0/16" },
+  { value: "cidr", label: t("CIDR"), placeholder: "192.168.0.0/16" },
 ];
 
 const TASK_RULE_KIND_LABEL: Record<AssetInterceptKind, string> = Object.fromEntries(

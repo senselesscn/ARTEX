@@ -155,7 +155,7 @@ export function ReplayPanel({
           ))}
         </datalist>
         <Input
-          aria-label="URL"
+          aria-label={t("URL")}
           className="flex-1 font-mono"
           value={form.url}
           onChange={(e) => update({ url: e.target.value })}

@@ -633,8 +633,8 @@ export function TamperHooksPanel({ recentExchanges = [] }: { recentExchanges?: T
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="request">request</SelectItem>
-                      <SelectItem value="response">response</SelectItem>
+                      <SelectItem value="request">{t("request")}</SelectItem>
+                      <SelectItem value="response">{t("response")}</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
@@ -1069,7 +1069,7 @@ export function TamperHooksPanel({ recentExchanges = [] }: { recentExchanges?: T
                   rows={3}
                   className="font-mono text-xs"
                   value={dryRunReqHeaders}
-                  placeholder="Header: value"
+                  placeholder={t("Header: value")}
                   onChange={(e) => setDryRunReqHeaders(e.target.value)}
                 />
                 <Textarea
@@ -1094,7 +1094,7 @@ export function TamperHooksPanel({ recentExchanges = [] }: { recentExchanges?: T
                   rows={3}
                   className="font-mono text-xs"
                   value={dryRunRespHeaders}
-                  placeholder="Header: value"
+                  placeholder={t("Header: value")}
                   onChange={(e) => setDryRunRespHeaders(e.target.value)}
                 />
                 <Textarea

@@ -110,7 +110,7 @@ export function CompanySwitcher() {
               <CommandList>
                 <CommandEmpty>{error ? t("Failed to load companies") : t("No company found")}</CommandEmpty>
                 <CommandGroup>
-                  <CommandItem value="__all__ all companies" onSelect={() => select(null)}>
+                  <CommandItem value={`__all__ ${t("All companies")}`} onSelect={() => select(null)}>
                     <LayersIcon className="size-4" />
                     <span className="flex-1 truncate">{t("All companies")}</span>
                     <CheckIcon className={cn("size-4", companyId === null ? "opacity-100" : "opacity-0")} />

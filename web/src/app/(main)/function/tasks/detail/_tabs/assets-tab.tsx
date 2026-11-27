@@ -62,7 +62,7 @@ const METHOD_COLOR: Record<string, string> = {
 
 const TABS: { key: NewAssetType; label: string; icon: LucideIcon }[] = [
   { key: "root_domain", label: t("Root domain"), icon: GlobeIcon },
-  { key: "ip", label: "IP", icon: NetworkIcon },
+  { key: "ip", label: t("IP"), icon: NetworkIcon },
   { key: "subdomain", label: t("Subdomain"), icon: GlobeIcon },
   { key: "app", label: t("App"), icon: SmartphoneIcon },
   { key: "service", label: t("Service"), icon: LayoutTemplateIcon },

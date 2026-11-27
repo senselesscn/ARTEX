@@ -96,7 +96,7 @@ const PAGE_SIZES = [25, 50, 100, 200];
 const TABS: { key: string; label: string; icon: LucideIcon }[] = [
   { key: "company", label: t("Companies"), icon: BuildingIcon },
   { key: "root_domain", label: t("Root domains"), icon: GlobeIcon },
-  { key: "ip", label: "IP", icon: NetworkIcon },
+  { key: "ip", label: t("IP"), icon: NetworkIcon },
   { key: "subdomain", label: t("Subdomains"), icon: GlobeIcon },
   { key: "app", label: t("Apps"), icon: SmartphoneIcon },
   { key: "service", label: t("Services"), icon: LayoutTemplateIcon },

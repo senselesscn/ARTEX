@@ -36,7 +36,7 @@ export const CHANNEL_FIELDS: Record<string, FieldDef[]> = {
   dingtalk: [
     {
       key: "webhook",
-      label: "Webhook URL",
+      label: t("Webhook URL"),
       kind: "text",
       placeholder: "https://oapi.dingtalk.com/robot/send?access_token=...",
     },
@@ -50,7 +50,7 @@ export const CHANNEL_FIELDS: Record<string, FieldDef[]> = {
   feishu: [
     {
       key: "webhook",
-      label: "Webhook URL",
+      label: t("Webhook URL"),
       kind: "text",
       placeholder: "https://open.feishu.cn/open-apis/bot/v2/hook/...",
     },
@@ -59,7 +59,7 @@ export const CHANNEL_FIELDS: Record<string, FieldDef[]> = {
   wecom: [
     {
       key: "webhook",
-      label: "Webhook URL",
+      label: t("Webhook URL"),
       kind: "text",
       placeholder: "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=...",
     },
@@ -88,11 +88,11 @@ export const CHANNEL_FIELDS: Record<string, FieldDef[]> = {
     },
   ],
   telegram: [
-    { key: "bot_token", label: "Bot Token", kind: "password", placeholder: "123456:ABC-DEF..." },
-    { key: "chat_id", label: "Chat ID", kind: "text", placeholder: "-1001234567890" },
+    { key: "bot_token", label: t("Bot Token"), kind: "password", placeholder: "123456:ABC-DEF..." },
+    { key: "chat_id", label: t("Chat ID"), kind: "text", placeholder: "-1001234567890" },
     {
       key: "base_url",
-      label: "API URL",
+      label: t("API URL"),
       kind: "text",
       placeholder: "https://api.telegram.org",
       help: t("Leave empty for the official URL; fill in when proxying a self-hosted Bot API"),

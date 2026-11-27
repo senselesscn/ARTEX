@@ -641,7 +641,7 @@ export default function TrafficPage() {
           </PopoverContent>
         </Popover>
         <div className="relative w-48">
-          <Input placeholder="host…" value={host} onChange={(e) => setHost(e.target.value)} className="h-8" />
+          <Input placeholder={`${t("host")}…`} value={host} onChange={(e) => setHost(e.target.value)} className="h-8" />
         </div>
         <Button
           variant="destructive"
@@ -844,9 +844,9 @@ export default function TrafficPage() {
                     onSort={toggleSort}
                     className="w-36"
                   />
-                  <TableHead className="w-44">host</TableHead>
+                  <TableHead className="w-44">{t("host")}</TableHead>
                   <TableHead className="w-20">{t("Method")}</TableHead>
-                  <TableHead>URL</TableHead>
+                  <TableHead>{t("URL")}</TableHead>
                   <SortableHead
                     field="status"
                     label={t("Status")}
@@ -855,7 +855,7 @@ export default function TrafficPage() {
                     onSort={toggleSort}
                     className="w-20"
                   />
-                  <TableHead className="w-36">content-type</TableHead>
+                  <TableHead className="w-36">{t("content-type")}</TableHead>
                   <SortableHead
                     field="resp_len"
                     label={t("Response size")}

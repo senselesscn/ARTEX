@@ -1079,7 +1079,7 @@ export default function SkillsPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div className="grid gap-1.5">
                   <Label htmlFor="sk-license" className="text-muted-foreground text-xs">
-                    license
+                    {t("license")}
                   </Label>
                   <Input
                     id="sk-license"
@@ -1090,7 +1090,7 @@ export default function SkillsPage() {
                 </div>
                 <div className="grid gap-1.5">
                   <Label htmlFor="sk-compatibility" className="text-muted-foreground text-xs">
-                    compatibility
+                    {t("compatibility")}
                   </Label>
                   <Input
                     id="sk-compatibility"
